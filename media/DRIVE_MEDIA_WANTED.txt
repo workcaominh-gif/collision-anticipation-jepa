@@ -1,0 +1,3 @@
+2026-11-28_versionA_crash-warning-demo.mp4  (Nexar clips only; two files, ~41 MB in total, needs re-encode to <= 20 MB each)
+Imagination video (predicted vs actual latents) for A+ on Nexar clips: needs pred_stage1.pt and student_stage1.pt from the cloud drive (jepa_self/aplus/).
+Do NOT use 2026-12-05_jepa-imagination_aplus-vs-arm1.mp4 (Vietnamese YouTube clips).

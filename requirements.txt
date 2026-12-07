@@ -1,0 +1,7 @@
+# Versions of the environment in which the checkpoint slimming and the demo script were run (macOS, CPU/MPS).
+# Training itself ran on rented CUDA boxes; the versions used there were not recorded (unverified).
+torch==2.15.0
+numpy==2.4.6
+opencv-python==5.1.0
+timm==1.0.31
+pandas

@@ -10,7 +10,33 @@ fine-tuning on Vietnamese clips the predictor no longer predicts better than "no
 
 ## Demo
 
-![Version A crash warning on Nexar clips](media/versionA_crash_warning.gif)
+<!-- inline-videos -->
+These play right here on GitHub (smaller copies; the full-quality files are in `media/`).
+
+**Versiona crash warning** ([full-quality file](media/versionA_crash_warning.mp4))
+
+https://github.com/user-attachments/assets/61868b1f-da48-40a4-8f33-2220ae1205e5
+
+**the "imagination" idea on Nexar test clips: the public V-JEPA 2 ViT-L predictor guesses the latent features 1, 2 and 3 s ahead from 2.5 s of past video; compare** ([full-quality file](media/latent_future_nexar_demo.mp4))
+
+https://github.com/user-attachments/assets/253c31d7-6903-4665-9982-09def2dfc4b1
+
+**Version A+ risk over a held-out Nexar collision clip (warns at 6.75 s, collision marked at 8.0 s)** ([full-quality file](media/demo_aplus_00665.mp4))
+
+https://github.com/user-attachments/assets/258f7e59-ff9e-4ebf-98bb-7844a3382892
+
+**second collision clip** ([full-quality file](media/demo_aplus_00245.mp4))
+
+https://github.com/user-attachments/assets/65031180-50a4-414e-924f-2c84d61d5359
+
+**normal driving 1** ([full-quality file](media/demo_aplus_01333.mp4))
+
+https://github.com/user-attachments/assets/573677c5-90a8-4c01-bbe7-d9d705d67d96
+
+**normal driving 2** ([full-quality file](media/demo_aplus_02011.mp4))
+
+https://github.com/user-attachments/assets/b8cde19d-4887-4938-9e57-8703ed4aba64
+
 
 Hero video: [media/versionA_crash_warning.mp4](media/versionA_crash_warning.mp4). Version A against the earlier distilled student on 12 Nexar clips (6 official-test, 6 held-out validation, collisions and normal driving), risk curves scored every 1/8 s on a sliding 2 s window; a warning is risk >= 0.90 and the lead time is the crash time minus the first moment the risk reaches 0.90. The lead times are printed in the video's summary card; the author's notes record that over the 15 clips of the original render (which included 3 Vietnamese clips, cut from this video) both models warned on 9 of 10 collisions, and the original student raised false alarms on 3 of 5 normal clips against 2 of 5 for Version A (counts for the 12 Nexar clips alone: not measured). 12 clips chosen by rule are an illustration, not a benchmark. Footage: Nexar dataset clips, see NOTICE.md.
 
@@ -21,7 +47,6 @@ Hero video: [media/versionA_crash_warning.mp4](media/versionA_crash_warning.mp4)
 | [latent_future_nexar_demo.mp4](media/latent_future_nexar_demo.mp4) | the "imagination" idea on Nexar test clips: the public V-JEPA 2 ViT-L predictor guesses the latent features 1, 2 and 3 s ahead from 2.5 s of past video; compared with the encoder run on the real future frames and with a copy-the-present baseline. This is the base V-JEPA 2 predictor, not our A+ predictor | Nexar test clips |
 | [demo_aplus_00665.mp4](media/demo_aplus_00665.mp4) | Version A+ risk over a held-out Nexar collision clip (warns at 6.75 s, collision marked at 8.0 s) | Nexar |
 
-![A+ risk on a held-out Nexar clip](media/demo_aplus_00665.gif)
 
 Other A+ clips: [second collision clip](media/demo_aplus_00245.mp4) | [normal driving 1](media/demo_aplus_01333.mp4) | [normal driving 2](media/demo_aplus_02011.mp4).
 

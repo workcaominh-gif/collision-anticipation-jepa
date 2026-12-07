@@ -10,14 +10,24 @@ fine-tuning on Vietnamese clips the predictor no longer predicts better than "no
 
 ## Demo
 
+![Version A crash warning on Nexar clips](media/versionA_crash_warning.gif)
+
+Hero video: [media/versionA_crash_warning.mp4](media/versionA_crash_warning.mp4). Version A against the earlier distilled student on 12 Nexar clips (6 official-test, 6 held-out validation, collisions and normal driving), risk curves scored every 1/8 s on a sliding 2 s window; a warning is risk >= 0.90 and the lead time is the crash time minus the first moment the risk reaches 0.90. The lead times are printed in the video's summary card; the author's notes record that over the 15 clips of the original render (which included 3 Vietnamese clips, cut from this video) both models warned on 9 of 10 collisions, and the original student raised false alarms on 3 of 5 normal clips against 2 of 5 for Version A (counts for the 12 Nexar clips alone: not measured). 12 clips chosen by rule are an illustration, not a benchmark. Footage: Nexar dataset clips, see NOTICE.md.
+
+### More demos
+
+| Video | What it shows | Footage |
+|---|---|---|
+| [latent_future_nexar_demo.mp4](media/latent_future_nexar_demo.mp4) | the "imagination" idea on Nexar test clips: the public V-JEPA 2 ViT-L predictor guesses the latent features 1, 2 and 3 s ahead from 2.5 s of past video; compared with the encoder run on the real future frames and with a copy-the-present baseline. This is the base V-JEPA 2 predictor, not our A+ predictor | Nexar test clips |
+| [demo_aplus_00665.mp4](media/demo_aplus_00665.mp4) | Version A+ risk over a held-out Nexar collision clip (warns at 6.75 s, collision marked at 8.0 s) | Nexar |
+
 ![A+ risk on a held-out Nexar clip](media/demo_aplus_00665.gif)
 
-[Collision clip, mp4](media/demo_aplus_00665.mp4) | [second collision clip](media/demo_aplus_00245.mp4) | [normal driving 1](media/demo_aplus_01333.mp4) | [normal driving 2](media/demo_aplus_02011.mp4)
+Other A+ clips: [second collision clip](media/demo_aplus_00245.mp4) | [normal driving 1](media/demo_aplus_01333.mp4) | [normal driving 2](media/demo_aplus_02011.mp4).
 
-Risk of Version A+ drawn over four Nexar clips (each at most 10 s) from our own held-out split, not the official test set. The clips were
-not picked for their scores: the collision clips warn (risk >= 0.90) at 6.75 s and 6.87 s (marked collision at 8.0 s), the two normal clips peak at 0.19 and 0.03.
-Four clips are an illustration, not a result. Made with `scripts/demo_risk.py`. Clips are Nexar's, see NOTICE.md.
-A video of the imagination itself (predicted versus actual latents) is not included: the predictor weights are not available locally (see `media/DRIVE_MEDIA_WANTED.txt`).
+Risk of Version A+ drawn over four Nexar clips (each at most 10 s) from our own held-out split, not the official test set. The clips were not picked for their scores: the collision clips warn (risk >= 0.90) at 6.75 s and 6.87 s (marked collision at 8.0 s), the two normal clips peak at 0.19 and 0.03. Four clips are an illustration, not a result. Made with `scripts/demo_risk.py`. Clips are Nexar's, see NOTICE.md.
+
+The first two videos are on the owner's cloud drive and are copied into `media/` by the release script (`media/DRIVE_MEDIA_WANTED.txt`). A video of A+'s own imagination (predicted against actual latents) is not available: the one made on Vietnamese clips cannot be published, and none was rendered on Nexar clips.
 
 ## Results
 
@@ -96,14 +106,21 @@ Other files: `fcw_student.py` (model, frame cache, labels, official scoring), `f
 
 ## How to run
 
+Checked on 7 December 2026 on a Mac (Python 3.11, torch 2.15.0, CPU or MPS) with the weights prepared by `scripts/slim_checkpoint.py`.
+
 ```bash
 pip install -r requirements.txt
-# VideoMAE V2 network definition (not redistributed here, see NOTICE.md):
-curl -L https://raw.githubusercontent.com/OpenGVLab/VideoMAEv2/master/models/modeling_finetune.py -o third_party/modeling_finetune.py   # URL path unverified; or copy the file from the VideoMAEv2 repo
-# put versionAplus_fp16.pt (see release/CHECKPOINTS.md) into release/
+# VideoMAE V2 network definition (not redistributed here, see NOTICE.md); this URL was checked (HTTP 200) on 7 December:
+curl -L https://raw.githubusercontent.com/OpenGVLab/VideoMAEv2/master/models/modeling_finetune.py -o third_party/modeling_finetune.py
+# download versionAplus_fp16.pt from the GitHub Release v1.0 into release/ (see Checkpoints)
 python scripts/demo_risk.py --weights release/versionAplus_fp16.pt --code-dir third_party \
     --clip media/clips/clip_00665.mp4 --event 8.0 --alert 6.256 --out out.mp4
-# make a slim fp16 file from a training checkpoint and verify it
+```
+
+Expected: about 30 s on a laptop, a line `wrote out.mp4 peak risk 0.995`, and `out_risk.npz` next to it (time and risk arrays). The VideoMAE file prints some timm "Overwriting ... in registry" warnings; they are harmless.
+
+```bash
+# make a slim fp16 file from a training checkpoint and verify it (needs the fp32 checkpoint, see CHECKPOINTS.md)
 python scripts/slim_checkpoint.py --src versionAplus_final.pt --dst release/versionAplus_fp16.pt
 # training (needs the Nexar dataset in data/nexar_raw, data/split.json; GPU box)
 python src/fcw/decode_long.py
@@ -111,12 +128,15 @@ python src/fcw/fcw_jepa_self.py pretrain --init student.pt --out work/jepa
 python src/fcw/fcw_jepa_self.py stage2 --init work/jepa/student_stage1.pt --pred work/jepa/pred_stage1.pt --mode R3 --seed 0 --out work/jepa
 ```
 
-The paths in the training scripts were rewritten from the original GPU boxes to relative `data/`, `work/`, `third_party/`; the
-training scripts were not re-run after the rewrite (unverified). The checkpoint slimming and demo were run and checked.
+The paths in the training scripts were rewritten from the original GPU boxes to relative `data/`, `work/`, `third_party/`; the training scripts were not re-run after the rewrite (unverified). The demo and the checkpoint slimming were run and checked.
 
 ## Checkpoints
 
-See `release/CHECKPOINTS.md`: Version A (publishable with Nexar attribution), Version A+ (non-commercial, research only), and the Core ML package (not in git).
+Weights are not in git. They are assets of the GitHub Release [v1.0](https://github.com/workcaominh-gif/collision-anticipation-jepa/releases/tag/v1.0); details, checksums and licence caveats are in `release/CHECKPOINTS.md`:
+
+- `versionA_fp16.pt` and `versionAplus_fp16.pt` (44 MB each, final classifiers; Version A with Nexar attribution, Version A+ non-commercial research only);
+- the imagination-stage files of both versions, `*_student_stage1_fp16.pt` and `*_pred_stage1_fp16.pt` (the predictor is 23.5 MB), copied from the cloud drive (`release/DRIVE_CHECKPOINTS_WANTED.txt`; the Version A+ pair needs the same non-commercial note);
+- the Core ML package of A+ is not published.
 
 ## Data and licences
 

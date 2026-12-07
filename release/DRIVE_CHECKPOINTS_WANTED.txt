@@ -1,0 +1,4 @@
+vast_final_2026-11-28/aplus/student_stage1.pt | versionAplus_student_stage1_fp16.pt | slim=none | fp16
+vast_final_2026-11-28/aplus/pred_stage1.pt | versionAplus_pred_stage1_fp16.pt | slim=none | fp16
+vast_final_2026-11-28/prod/student_stage1.pt | versionA_student_stage1_fp16.pt | slim=none | fp16
+vast_final_2026-11-28/prod/pred_stage1.pt | versionA_pred_stage1_fp16.pt | slim=none | fp16

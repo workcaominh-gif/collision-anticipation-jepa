@@ -19,7 +19,7 @@ Caveats
   CAP / MM-AU (22.8 h, CC BY-NC 4.0 per the authors (unverified here)), DADA-2000 (5.5 h, licence not stated) and about 20 h of
   Vietnamese dashcam videos taken from YouTube (third-party, not redistributed). Treat the weights as non-commercial, research only.
 - The predictor that produces the "imagined" latents (`pred_stage1.pt`, 23.5 MB) and the encoder checkpoint of the
-  imagination stage (`student_stage1.pt`) are on a cloud drive only, not on this Mac, so they are not prepared here.
+  imagination stage (`student_stage1.pt`) are on a cloud drive only, not on this Mac. They are listed in `DRIVE_CHECKPOINTS_WANTED.txt` (`vast_final_2026-11-28/{aplus,prod}/`, the final run of 28 November) and will be added to the GitHub Release as fp16 files.
   The two files above are the final classifiers (crash head), which is what scores the Nexar test.
 
 On-device artefact (not copied into git, not published here)
